@@ -60,6 +60,11 @@ app.get('/', (_, res) => {
     res.send('Welcome to the Journal Submission API');
 });
 
+// Health check route
+app.get('/health', (_, res) => {
+    res.status(200).json({ status: 'UP', timestamp: new Date().toISOString(), message: 'Journal Submission API is running smoothly' });
+});
+
 // Error handling
 app.use(notFound);
 app.use(errorHandler);
@@ -73,6 +78,7 @@ app.listen(PORT, () => {
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
     logger.error(`Unhandled Rejection: ${err.message}`);
+    logger.error(`Stack: ${err.stack}`);
     // Close server & exit process
     process.exit(1);
 });
