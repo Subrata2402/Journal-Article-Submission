@@ -2,7 +2,6 @@ const jwt = require('jsonwebtoken');
 const Auth = require('../models/user_model');
 const { ApiError } = require('./errorHandler');
 // const logger = require('../utils/logger');
-const fs = require('fs');
 
 /**
  * Middleware function to authenticate user based on token.
@@ -23,8 +22,8 @@ const authenticate = async (req, res, next) => {
         }
 
         try {
-            const secret = fs.readFileSync(process.env.PUBLIC_KEY, "utf8");
-            const decoded = jwt.verify(token, secret, { algorithm: process.env.JWT_ALGORITHM });
+            const secret = process.env.JWT_SECRET;
+            const decoded = jwt.verify(token, secret, { algorithms: [process.env.JWT_ALGORITHM || 'HS256'] });
             const user = await Auth.findOne({ _id: decoded._id });
 
             if (!user) {

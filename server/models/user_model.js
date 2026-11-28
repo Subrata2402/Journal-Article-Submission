@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
-const fs = require("fs");
 
 const userSchema = new mongoose.Schema({
     firstName: {
@@ -111,7 +110,7 @@ const userSchema = new mongoose.Schema({
 
 userSchema.methods.generateAuthToken = async function () {
     try {
-        const secret = fs.readFileSync(process.env.PRIVATE_KEY, "utf8");
+        const secret = process.env.JWT_SECRET;
         const token = jwt.sign(
             {
                 _id: this._id.toString(),
@@ -127,7 +126,7 @@ userSchema.methods.generateAuthToken = async function () {
             secret,
             {
                 expiresIn: process.env.JWT_EXPIRY,
-                algorithm: process.env.JWT_ALGORITHM
+                algorithm: process.env.JWT_ALGORITHM || "HS256"
             }
         );
         this.tokens = this.tokens.concat({ token: token });
