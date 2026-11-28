@@ -1,5 +1,5 @@
 // Base URLs
-export const BASE_URL = 'https://article-api.debdevcs.org';
+export const BASE_URL = 'https://submissionapi.clipboux.online';
 // export const BASE_URL = 'http://localhost:3000';
 
 // API base URLs
