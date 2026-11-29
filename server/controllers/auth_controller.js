@@ -61,7 +61,7 @@ const register = async (req, res, next) => {
 
         // Send verification email with OTP
         try {
-            await sendMail(
+            sendMail(
                 "Journal Submission System",
                 registerUser.email.id,
                 "Email Verification",
@@ -281,7 +281,7 @@ const login = async (req, res, next) => {
 
             // Send OTP email
             try {
-                await sendMail(
+                sendMail(
                     "Journal Submission System",
                     user.email.id,
                     "Email Verification Required",
